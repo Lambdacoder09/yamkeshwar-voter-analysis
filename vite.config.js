@@ -31,8 +31,8 @@ export default defineConfig({
         short_name: 'Yamkeshwar 2027',
         description:
           'Booth-level Form-20 electoral analytics, 2022–2024 swing patterns, SIR risk tracker, and 2027 Win Simulator for 36-Yamkeshwar AC.',
-        theme_color: '#020617',
-        background_color: '#020617',
+        theme_color: '#ffffff',
+        background_color: '#ffffff',
         display: 'standalone',
         orientation: 'portrait-primary',
         scope: '/',

@@ -69,6 +69,10 @@ export default function App() {
       if (winnerFilter === 'INC_22' && b.y2022.winner !== 'INC') return false;
       if (winnerFilter === 'INC_24' && b.y2024?.winner !== 'INC') return false;
       if (winnerFilter === 'CLOSE_22' && Math.abs(b.y2022.margin) > 35) return false;
+      if (winnerFilter === 'VOTE_CUTTER') {
+        if (!b.y2024 || b.y2024.margin <= 0) return false;
+        if (b.y2024.margin > b.y2024.others + b.y2024.nota) return false;
+      }
       if (q) {
         const hay = `${b.sno_2022} ${b.sno_2024 ?? ''} ${b.name_en} ${b.name_hi} ${b.cluster}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -124,10 +128,10 @@ export default function App() {
 
   if (!data) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-950 text-slate-300">
-        <div className="flex flex-col items-center gap-3">
-          <div className="w-8 h-8 border-2 border-sky-400 border-t-transparent rounded-full animate-spin" />
-          <p className="text-sm tracking-wide">Loading verified Form-20 election datasets...</p>
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 text-slate-600">
+        <div className="flex flex-col items-center gap-3 px-4 text-center">
+          <div className="w-8 h-8 border-2 border-sky-600 border-t-transparent rounded-full animate-spin" />
+          <p className="text-sm font-medium tracking-wide">Loading verified Form-20 election datasets...</p>
         </div>
       </div>
     );
@@ -150,19 +154,19 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 pb-24 md:pb-16">
-      <header className="border-b border-slate-800/80 bg-slate-900/70 backdrop-blur sticky top-0 z-30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <div className="flex items-center gap-2 text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-sky-400">
-                <span>02-Garhwal PC • Pauri Garhwal</span>
-                <span className="text-slate-600 hidden sm:inline">•</span>
-                <span className="text-emerald-400 hidden sm:inline">
+    <div className="min-h-screen bg-slate-50 text-slate-900 pb-24 md:pb-16">
+      <header className="border-b border-slate-200 bg-white/95 backdrop-blur-md sticky top-0 z-30 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 py-2.5 sm:py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-2.5">
+          <div className="flex items-center justify-between gap-2">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-sky-700">
+                <span className="truncate">02-Garhwal PC • Pauri Garhwal</span>
+                <span className="text-slate-300 hidden sm:inline">•</span>
+                <span className="text-emerald-700 hidden sm:inline">
                   {dataSource === 'bun-api' ? 'Bun + SQLite Live' : 'Verified Form-20 PWA'}
                 </span>
               </div>
-              <h1 className="text-lg sm:text-2xl font-bold text-white mt-0.5 leading-snug">
+              <h1 className="text-base sm:text-2xl font-bold text-slate-900 mt-0.5 leading-tight truncate">
                 36-Yamkeshwar Electoral Intelligence
                 <span className="hidden sm:inline"> &amp; 2027 Congress Strategy</span>
               </h1>
@@ -182,8 +186,8 @@ export default function App() {
                   onClick={() => setActiveTab(t.id)}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer ${
                     active
-                      ? 'bg-sky-500 text-slate-950 shadow-lg shadow-sky-500/20'
-                      : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800 hover:text-white'
+                      ? 'bg-sky-600 text-white shadow-sm shadow-sky-600/20'
+                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-slate-900'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -195,7 +199,7 @@ export default function App() {
             <a
               href="/data/yamkeshwar_combined.json"
               download="yamkeshwar_combined.json"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-800/60 border border-slate-700 text-slate-300 hover:text-white hover:border-slate-500 transition"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-white border border-slate-300 text-slate-700 hover:text-slate-900 hover:border-slate-400 transition"
             >
               <Download className="w-4 h-4" />
               JSON
@@ -204,7 +208,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+      <main className="max-w-7xl mx-auto px-3.5 sm:px-6 pt-3.5 sm:pt-6 space-y-4 sm:space-y-6">
         <KpiStrip />
 
         {activeTab === 'overview' && (
@@ -235,6 +239,12 @@ export default function App() {
             sirView={sirView}
             setSirView={setSirView}
             onSelectBooth={setSelectedBooth}
+            onInspectVoteCutters={() => {
+              setWinnerFilter('VOTE_CUTTER');
+              setClusterFilter('ALL');
+              setTierFilter('ALL');
+              setActiveTab('booths');
+            }}
           />
         )}
 

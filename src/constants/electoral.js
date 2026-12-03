@@ -1,12 +1,12 @@
 import { BarChart3, Sliders, AlertTriangle, MapPin, Target } from 'lucide-react';
 
 export const TIER_COLORS = {
-  'Core Fortress (Won Both)': 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
-  'INC Lead / Retained': 'bg-teal-500/20 text-teal-300 border-teal-500/40',
-  'High-Priority Swing (<=35 Margin)': 'bg-amber-500/20 text-amber-300 border-amber-500/40',
-  'High-Volume Battleground': 'bg-sky-500/20 text-sky-300 border-sky-500/40',
-  'Convertible Moderate': 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40',
-  'BJP Stronghold (Damage Control)': 'bg-rose-500/20 text-rose-300 border-rose-500/40',
+  'Core Fortress (Won Both)': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+  'INC Lead / Retained': 'bg-teal-50 text-teal-700 border-teal-200',
+  'High-Priority Swing (<=35 Margin)': 'bg-amber-50 text-amber-800 border-amber-200',
+  'High-Volume Battleground': 'bg-sky-50 text-sky-700 border-sky-200',
+  'Convertible Moderate': 'bg-indigo-50 text-indigo-700 border-indigo-200',
+  'BJP Stronghold (Damage Control)': 'bg-rose-50 text-rose-700 border-rose-200',
 };
 
 export const NAV_TABS = [
