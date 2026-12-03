@@ -3,3 +3,6 @@ scripts/
 node_modules/
 dist/
 .git/
+twa/
+server/*.sqlite*
+.github/
