@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-ssr/
+*.local
+
+# Environment & platform
+.vercel
+.env
+.env.*
+!.env.example
+
+# Python cache
+scripts/__pycache__/
+*.pyc
+__pycache__/
+
+# Android / TWA build artifacts & secrets
+*.apk
+*.aab
+*.keystore
+*.jks
+twa/app/build/
+twa/.gradle/
+twa/local.properties
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

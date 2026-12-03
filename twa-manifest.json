@@ -1,0 +1,50 @@
+{
+  "packageId": "in.yamkeshwar.electoral.twa",
+  "host": "yamkeshwar-voter-analysis.vercel.app",
+  "name": "36-Yamkeshwar Electoral Intelligence",
+  "launcherName": "Yamkeshwar 2027",
+  "display": "standalone",
+  "themeColor": "#020617",
+  "themeColorDark": "#020617",
+  "navigationColor": "#020617",
+  "navigationColorDark": "#020617",
+  "navigationDividerColor": "#1e293b",
+  "navigationDividerColorDark": "#1e293b",
+  "backgroundColor": "#020617",
+  "enableNotifications": false,
+  "startUrl": "/?source=twa",
+  "iconUrl": "https://yamkeshwar-voter-analysis.vercel.app/icons/icon-512.png",
+  "maskableIconUrl": "https://yamkeshwar-voter-analysis.vercel.app/icons/icon-maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./twa/android.keystore",
+    "alias": "yamkeshwar-key"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "2027 Win Simulator",
+      "shortName": "Simulator",
+      "url": "https://yamkeshwar-voter-analysis.vercel.app/?tab=simulator",
+      "chosenIconUrl": "https://yamkeshwar-voter-analysis.vercel.app/icons/icon-192.png"
+    },
+    {
+      "name": "175 Booth Explorer",
+      "shortName": "Booths",
+      "url": "https://yamkeshwar-voter-analysis.vercel.app/?tab=booths",
+      "chosenIconUrl": "https://yamkeshwar-voter-analysis.vercel.app/icons/icon-192.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://yamkeshwar-voter-analysis.vercel.app/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "orientation": "portrait-primary"
+}
