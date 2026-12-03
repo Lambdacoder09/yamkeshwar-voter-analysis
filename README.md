@@ -1,86 +1,59 @@
 # 36-Yamkeshwar Electoral Intelligence (2022–2027)
 
-A modern **Progressive Web App (PWA)** and **Android Trusted Web Activity (TWA)** ready electoral intelligence dashboard for **36-Yamkeshwar Assembly Constituency** (02-Garhwal PC, Pauri Garhwal, Uttarakhand).
+A full-stack **React 19 + Tailwind CSS v4 + Bun.js + SQLite** Progressive Web App (PWA) and **Android Trusted Web Activity (TWA)** dashboard for **36-Yamkeshwar Assembly Constituency** (02-Garhwal PC, Pauri Garhwal, Uttarakhand).
 
-Built from verified Form-20 booth-level election datasets (2022 Uttarakhand Assembly & 2024 Lok Sabha), featuring an interactive 2027 Win Simulator, SIR Voter Deletion Risk tracker, 175-Booth Explorer, and offline-first mobile UX.
+---
+
+## Stack
+
+- **Runtime & Backend**: [Bun](https://bun.sh) (`Bun.serve` REST API + `bun:sqlite` WAL database)
+- **Frontend**: React 19, Vite 6, Tailwind CSS v4, Recharts, Lucide React
+- **Offline / PWA**: `vite-plugin-pwa` (Workbox Service Worker precaching app shell + Form-20 JSON datasets, with `localStorage` fallback when offline)
+- **Mobile Packaging**: Android TWA (`twa-manifest.json`, `/.well-known/assetlinks.json`, `@bubblewrap/cli`)
 
 ---
 
 ## Features
 
-- **Overview & Clusters**: Booth-level performance breakdown across constituency clusters and strategy tiers (`Core Fortress`, `High-Priority Swing`, `High-Volume Battleground`, `BJP Stronghold`).
-- **2027 Win Simulator**: Real-time interactive model covering 2024 turnout recovery, Others/NOTA consolidation, swing booth targets, stronghold margin shaving, and SIR Form-6 re-inclusion.
-- **SIR Risk & Seats**: Tracks booths with high SIR voter deletion exposure and narrow 2022 margins.
-- **175 Booth Explorer**: Searchable, sortable, filterable table of all 175 booths (English + Devanagari) with drill-down modal comparing 2022 vs 2024 Form-20 numbers.
-- **Offline-First PWA**: Pre-caches the app shell and all JSON datasets (`yamkeshwar_combined.json`, `yamkeshwar_2022.json`, `yamkeshwar_2024.json`) via Workbox so field workers can use the app in zero-network hill regions.
-- **Mobile & TWA Ready**: Bottom navigation bar on mobile, safe-area inset support, installable PWA prompt, app shortcuts, and Android Digital Asset Links (`/.well-known/assetlinks.json`).
+- **Modular React Architecture**:
+  - `src/components/OverviewTab.jsx` — 8-Cluster vote comparison & strategy tier breakdown
+  - `src/components/SimulatorTab.jsx` — 2027 Win Simulator with **SQLite-persisted Scenarios**
+  - `src/components/SirTab.jsx` — 8.4% SIR voter deletion vulnerability model
+  - `src/components/BoothsTab.jsx` — 175-Booth Explorer with field-verification badges
+  - `src/components/BoothModal.jsx` — 2022 vs 2024 breakdown + **Field Worker SIR & Form-6 Log** (saved in `bun:sqlite`)
+  - `src/components/PatternsTab.jsx` — Data-backed 2027 White & Hardball playbook
+- **Bun.js REST API (`server/index.js`)**:
+  - `GET /api/health` — Server runtime & dataset status
+  - `GET /api/election-data` — Form-20 combined dataset (`?cluster=`, `?q=`)
+  - `GET /api/booths/:sno` — Booth detail + saved field note
+  - `GET | POST | DELETE /api/field-notes` — Field worker SIR/Form-6 logs in `bun:sqlite`
+  - `GET | POST | DELETE /api/scenarios` — Saved 2027 Win Simulator scenarios in `bun:sqlite`
 
 ---
 
-## Tech Stack
-
-- **Frontend**: React 19, Vite 6, Tailwind CSS v4, Recharts, Lucide React
-- **PWA / Offline**: `vite-plugin-pwa` (Workbox Service Worker + Web App Manifest)
-- **Mobile Packaging**: Android Trusted Web Activity (TWA) via `@bubblewrap/cli`
-- **Data Pipeline**: Python scripts (`scripts/`) generating verified JSON in `public/data/`
-- **Deployment**: Vercel (`vercel.json`) + GitHub Actions CI
-
----
-
-## Local Development
+## Local Development (Full-Stack with Bun)
 
 ```bash
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
-Build for production:
+This runs both the **Bun API server** (`http://localhost:3001`, hot-reloaded) and **Vite HMR** (`http://localhost:5173` with `/api` proxied to Bun).
+
+### Production Build & Start
 
 ```bash
-npm run build
-npm run preview
+bun run build
+bun run start
 ```
+
+`bun run start` serves both the `/api/*` endpoints and the built `dist/` PWA bundle from a single Bun process.
 
 ---
 
 ## Building the Android TWA Mobile App (`.apk` / `.aab`)
 
-This project is pre-configured for **Google Play / Android TWA** via `twa-manifest.json` and `public/.well-known/assetlinks.json`.
-
-1. **Deploy the web app** (e.g. to Vercel at `https://yamkeshwar-voter-analysis.vercel.app` or your custom domain — update `twa-manifest.json` if using a different host).
-2. **Initialize the Android TWA project**:
-   ```bash
-   npm run twa:init
-   ```
-3. **Build the signed `.apk` and `.aab`**:
-   ```bash
-   cd twa
-   npx @bubblewrap/cli build
-   ```
-4. **Configure Digital Asset Links** (removes the browser URL bar in Android):
-   - Copy the SHA-256 fingerprint from your Android keystore (`keytool -list -v -keystore twa/android.keystore`).
-   - Paste it into `public/.well-known/assetlinks.json` replacing `REPLACE_WITH_YOUR_RELEASE_KEYSTORE_SHA256_FINGERPRINT`.
-   - Redeploy so `https://<your-domain>/.well-known/assetlinks.json` serves the updated fingerprint.
-
----
-
-## Project Structure
-
-```
-├── .github/workflows/ci.yml   # Automated build & PWA artifact verification
-├── public/
-│   ├── .well-known/
-│   │   └── assetlinks.json    # Android TWA Digital Asset Links template
-│   ├── data/                  # Verified 2022, 2024 & combined Form-20 JSON
-│   └── icons/                 # PWA & TWA icons (192, 512, maskable, apple-touch)
-├── scripts/                   # Python PDF-to-JSON extraction & pattern analysis
-├── src/
-│   ├── components/
-│   │   └── MobileNavAndPwa.jsx # Mobile bottom nav, offline badge & install prompt
-│   ├── App.jsx
-│   ├── index.css
-│   └── main.jsx
-├── twa-manifest.json          # Bubblewrap TWA configuration
-├── vercel.json                # Vercel routing & PWA/TWA headers
-└── vite.config.js             # Vite + Tailwind + VitePWA Workbox config
-```
+1. Deploy the web app (e.g., Vercel or a Bun server host).
+2. Run `bun run twa:init` to scaffold `./twa` from `twa-manifest.json`.
+3. Inside `./twa`, run `bunx @bubblewrap/cli build` to generate the `.apk` and `.aab`.
+4. Add your keystore's SHA-256 fingerprint to `public/.well-known/assetlinks.json` and redeploy.

@@ -12,6 +12,11 @@ dist-ssr/
 .env.*
 !.env.example
 
+# Bun SQLite local database
+server/*.sqlite
+server/*.sqlite-wal
+server/*.sqlite-shm
+
 # Python cache
 scripts/__pycache__/
 *.pyc

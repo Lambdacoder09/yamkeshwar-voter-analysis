@@ -4,11 +4,14 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "twa:init": "npx @bubblewrap/cli init --manifest https://yamkeshwar-voter-analysis.vercel.app/manifest.webmanifest --directory ./twa",
-    "twa:build": "npx @bubblewrap/cli build"
+    "dev": "bun scripts/dev.js",
+    "dev:api": "bun --watch server/index.js",
+    "dev:web": "bunx vite",
+    "build": "bunx vite build",
+    "preview": "bunx vite preview",
+    "start": "bun server/index.js --prod",
+    "twa:init": "bunx @bubblewrap/cli init --manifest https://yamkeshwar-voter-analysis.vercel.app/manifest.webmanifest --directory ./twa",
+    "twa:build": "bunx @bubblewrap/cli build"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
